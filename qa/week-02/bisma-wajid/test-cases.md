@@ -1,0 +1,16 @@
+# Test Cases - saucedemo.com Cart and Checkout
+
+Log in as `standard_user` / `secret_sauce` before each test. Type = Positive, Negative or Boundary.
+
+| ID | Type | Title | Steps | Expected result | Actual result | Pass/Fail |
+|----|------|-------|-------|-----------------|---------------|-----------|
+| TC-01 | Positive | Add one item to the cart | 1. Click Add to cart on Sauce Labs Backpack 2. Look at the cart icon | The button changes to Remove and the cart badge shows 1 | The button changed to Remove and the cart badge showed 1 | Pass |
+| TC-02 | Positive | Remove an item from the cart | 1. Add the Backpack 2. Click Remove | The button changes back to Add to cart and the badge disappears | The button changed back to Add to cart and the badge disappeared | Pass |
+| TC-03 | Positive | Add 3 items | 1. Add 3 different items 2. Open the cart | The badge shows 3 and the cart lists the same 3 items | The badge showed 3 and the cart listed Backpack, Bike Light and Bolt T-Shirt | Pass |
+| TC-04 | Positive | Complete checkout with valid details | 1. Add the Backpack 2. Open the cart and click Checkout 3. Type First name Ali, Last name Khan, Postal code 12345 4. Click Continue 5. Click Finish | The overview page opens and then "Thank you for your order" shows | Run with 3 items in the cart. Overview showed item total $55.97, tax $4.48, total $60.45, then the "Thank you for your order!" page appeared | Pass |
+| TC-05 | Negative | Empty first name | 1. Add the Backpack 2. Click Checkout 3. Leave First name empty, fill the other fields 4. Click Continue | Error says First Name is required and checkout does not continue | "Error: First Name is required" was shown and checkout did not continue | Pass |
+| TC-06 | Negative | Empty last name | 1. Add the Backpack 2. Click Checkout 3. Leave Last name empty, fill the other fields 4. Click Continue | Error says Last Name is required and checkout does not continue | "Error: Last Name is required" was shown and checkout did not continue | Pass |
+| TC-07 | Negative | Empty postal code | 1. Add the Backpack 2. Click Checkout 3. Leave Postal code empty, fill the other fields 4. Click Continue | Error says Postal Code is required and checkout does not continue | "Error: Postal Code is required" was shown and checkout did not continue | Pass |
+| TC-08 | Negative | All checkout fields empty | 1. Add the Backpack 2. Click Checkout 3. Leave all fields empty 4. Click Continue | An error is shown and checkout does not continue | All fields were marked red, "Error: First Name is required" was shown and checkout did not continue | Pass |
+| TC-09 | Boundary | Postal code with 1 character | 1. Add the Backpack 2. Click Checkout 3. Type Ali, Khan and postal code 1 4. Click Continue | Checkout continues to the overview page | With postal code 1, checkout continued to the overview page with the Backpack listed | Pass |
+| TC-10 | Boundary | Postal code with a very long value | 1. Add the Backpack 2. Click Checkout 3. Type Ali, Khan and a postal code of 50 digits 4. Click Continue | The site either shows a clear error or continues, and the page layout does not break | The 50-digit postal code was accepted with no error, the overview page opened and the layout did not break | Pass |
